@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLO — Workflow & Status Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+:root {
+  --navy: #131721;
+  --navy-2: #242B39;
+  --stone: #F7F6F5;
+  --teal: #328589;
+  --teal-l: #83CBC4;
+  --coral: #FD704B;
+  --amber: #FDB657;
+  --green: #95B949;
+  --text-1: #131721;
+  --text-2: #4A4F5C;
+  --text-3: #8C8F99;
+  --border: #EDEDEA;
+  --bg: #F7F6F5;
+  --card: #FFFFFF;
+  --r: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  line-height: 1.6;
+}
+
+/* ── LAYOUT ── */
+.shell { display: flex; min-height: 100vh; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--navy);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
+  padding: 0 0 32px;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+
+.logo-area {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 8px;
+}
+.logo-mark {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 32px; height: 32px; border-radius: 9px;
+  background: var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 16px;
+}
+.logo-text {
+  font-size: 17px; font-weight: 800; color: #fff; letter-spacing: -0.02em;
+}
+.logo-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; color: var(--teal-l);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+
+.nav-section { padding: 4px 12px; margin-bottom: 2px; }
+.nav-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; font-weight: 500;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 10px 8px 4px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 8px;
+  text-decoration: none;
+  font-size: 12.5px; font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: 1px;
+}
+.nav-item:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); }
+.nav-item.active { background: rgba(50,133,137,0.25); color: var(--teal-l); }
+.nav-item i { font-size: 15px; flex-shrink: 0; width: 18px; text-align: center; }
+.nav-item .badge {
+  margin-left: auto;
+  font-size: 9px; font-weight: 700; font-family: 'DM Mono', monospace;
+  background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4);
+  padding: 2px 6px; border-radius: 99px;
+}
+
+/* ── MAIN ── */
+.main {
+  margin-left: 240px;
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 50;
+}
+.topbar-title { font-size: 14px; font-weight: 700; color: var(--text-1); }
+.topbar-meta { font-size: 11.5px; color: var(--text-3); margin-top: 1px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 99px;
+  font-size: 11px; font-weight: 600;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.02em;
+}
+.pill-teal { background: rgba(50,133,137,0.1); color: var(--teal); }
+.pill-navy { background: rgba(19,23,33,0.07); color: var(--navy-2); }
+
+/* ── CONTENT ── */
+.content { padding: 36px 40px 80px; }
+
+/* ── SECTION ── */
+.section { margin-bottom: 56px; }
+.section-header { margin-bottom: 24px; }
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; font-weight: 500;
+  color: var(--teal); text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+.section-title { font-size: 20px; font-weight: 800; color: var(--text-1); letter-spacing: -0.02em; }
+.section-desc { font-size: 13px; color: var(--text-2); margin-top: 6px; line-height: 1.55; max-width: 600px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.card-pad { padding: 24px; }
+
+/* ── DEFECT LIFECYCLE ── */
+.lifecycle {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.lc-stage {
+  flex: 1;
+  padding: 20px 16px;
+  border-right: 1px solid var(--border);
+  position: relative;
+  cursor: default;
+  transition: background 0.15s;
+}
+.lc-stage:last-child { border-right: none; }
+.lc-stage:hover { background: var(--stone); }
+.lc-stage::after {
+  content: '';
+  position: absolute;
+  right: -1px; top: 50%;
+  transform: translateY(-50%);
+  width: 0; height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 8px solid var(--border);
+  z-index: 2;
+}
+.lc-stage:last-child::after { display: none; }
+.lc-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; font-weight: 500; color: var(--text-3);
+  margin-bottom: 8px;
+}
+.lc-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; margin-bottom: 10px;
+}
+.lc-name { font-size: 12px; font-weight: 700; color: var(--text-1); margin-bottom: 4px; }
+.lc-who {
+  font-size: 10px; font-weight: 600; color: var(--text-3);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.lc-output {
+  font-size: 10.5px; color: var(--text-2);
+  margin-top: 8px; line-height: 1.4;
+  padding-top: 8px; border-top: 1px solid var(--border);
+}
+
+/* stage colours */
+.s-logged .lc-icon { background: rgba(245,166,35,0.14); color: #8A5200; }
+.s-processing .lc-icon { background: rgba(245,130,13,0.12); color: #8A3D00; }
+.s-preparing .lc-icon { background: rgba(50,133,137,0.12); color: var(--teal); }
+.s-executing .lc-icon { background: rgba(91,74,232,0.12); color: #3A2BB0; }
+.s-reviewing .lc-icon { background: rgba(149,185,73,0.12); color: #3B6D11; }
+.s-closed .lc-icon { background: rgba(79,158,58,0.13); color: #356823; }
+
+/* ── SWIMLANE FLOW ── */
+.flow-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--card);
+}
+.flow-table {
+  min-width: 900px;
+  width: 100%;
+  border-collapse: collapse;
+}
+.flow-table th {
+  padding: 12px 16px;
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; text-align: left;
+  background: var(--navy); color: rgba(255,255,255,0.6);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  white-space: nowrap;
+}
+.flow-table th:first-child { color: rgba(255,255,255,0.3); font-size: 9px; }
+.flow-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  font-size: 12.5px;
+}
+.flow-table tr:last-child td { border-bottom: none; }
+.flow-table tr:hover td { background: var(--stone); }
+.stage-cell {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; white-space: nowrap;
+}
+.stage-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.action-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 6px;
+  font-size: 11px; font-weight: 600;
+  margin: 2px 2px 2px 0;
+}
+.tag-pwc { background: rgba(50,133,137,0.1); color: var(--teal); }
+.tag-client { background: rgba(245,166,35,0.12); color: #8A5200; }
+.tag-sc { background: rgba(91,74,232,0.1); color: #3A2BB0; }
+.tag-none { background: rgba(140,143,153,0.1); color: var(--text-3); }
+.ec-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 7px; border-radius: 6px;
+  font-size: 10px; font-weight: 600;
+  background: rgba(253,112,75,0.1); color: var(--coral);
+  margin: 2px 2px 2px 0;
+}
+
+/* ── STATUS TABLES ── */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.status-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.status-card-head {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.status-card-icon {
+  width: 32px; height: 32px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.status-card-title { font-size: 13px; font-weight: 700; color: var(--text-1); }
+.status-card-sub { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+.status-list { padding: 8px 0; }
+.status-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.status-row:last-child { border-bottom: none; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.status-name { font-size: 12.5px; font-weight: 600; color: var(--text-1); flex: 1; }
+.status-desc { font-size: 11.5px; color: var(--text-2); margin-top: 1px; }
+.status-badge {
+  font-size: 9.5px; font-weight: 700;
+  font-family: 'DM Mono', monospace;
+  padding: 2px 7px; border-radius: 99px;
+  flex-shrink: 0;
+}
+
+/* perspective tag */
+.persp-tag {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.07em; padding: 3px 8px; border-radius: 6px;
+  margin-right: 4px;
+}
+.persp-pwc { background: rgba(50,133,137,0.1); color: var(--teal); }
+.persp-client { background: rgba(245,166,35,0.12); color: #8A5200; }
+.persp-sc { background: rgba(91,74,232,0.1); color: #3A2BB0; }
+
+/* ── EDGE CASE CARDS ── */
+.ec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+.ec-card {
+  display: flex; gap: 14px;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.ec-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.ec-title { font-size: 12.5px; font-weight: 700; color: var(--text-1); margin-bottom: 3px; }
+.ec-desc { font-size: 11.5px; color: var(--text-2); line-height: 1.5; }
+.ec-route {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10.5px; font-weight: 600; color: var(--coral);
+  margin-top: 5px;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px; background: var(--border);
+  margin: 32px 0;
+}
+
+/* ── PROCESS FLOW SVG ── */
+.flow-svg-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 32px 24px;
+}
+
+/* ── COLOUR KEY ── */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  margin-bottom: 24px;
+}
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-2); }
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+/* ── INTERACTIVE STEPPER ── */
+.stepper-wrap { overflow: hidden; }
+.stepper-tabs {
+  display: flex; overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.stepper-tabs::-webkit-scrollbar { display: none; }
+.stepper-tab {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 20px;
+  background: none; border: none;
+  border-bottom: 2px solid transparent;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px; font-weight: 600;
+  color: var(--text-3);
+  cursor: pointer; white-space: nowrap;
+  transition: all 0.15s;
+  margin-bottom: -1px;
+}
+.stepper-tab:hover { color: var(--text-1); background: var(--stone); }
+.stepper-tab.active { color: var(--text-1); border-bottom-color: var(--teal); }
+.st-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-3); }
+.st-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.stepper-tab.active .st-num { color: var(--teal); }
+
+.stepper-body { padding: 28px 28px 20px; min-height: 200px; }
+.stage-panel { display: none; }
+.stage-panel.visible { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+@media (max-width: 800px) { .stage-panel.visible { grid-template-columns: 1fr; } }
+
+.sp-header {
+  grid-column: 1 / -1;
+  display: flex; align-items: flex-start; gap: 16px;
+  padding-bottom: 20px; border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+.sp-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.sp-title { font-size: 18px; font-weight: 800; color: var(--text-1); letter-spacing: -0.02em; }
+.sp-sub { font-size: 12.5px; color: var(--text-2); margin-top: 4px; line-height: 1.5; }
+.sp-output-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 99px;
+  font-size: 11px; font-weight: 600;
+  background: rgba(50,133,137,0.08); color: var(--teal);
+  border: 1px solid rgba(50,133,137,0.2);
+  margin-top: 8px;
+}
+
+.sp-col-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; font-weight: 500; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--text-3);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+.sp-col-badge {
+  font-size: 9px; font-weight: 700; padding: 2px 6px;
+  border-radius: 99px; text-transform: none; letter-spacing: 0;
+}
+
+.sp-action {
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.sp-action:last-child { border-bottom: none; }
+.sp-action-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  margin-top: 5px; flex-shrink: 0;
+}
+.sp-action-text { font-size: 12.5px; color: var(--text-1); line-height: 1.5; }
+.sp-action-note { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+.sp-gate {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: rgba(50,133,137,0.06);
+  border: 1px dashed rgba(50,133,137,0.4);
+  border-radius: 8px; margin-top: 4px;
+  font-size: 12px; color: var(--teal); font-weight: 600;
+}
+.sp-ec-row {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding-top: 16px; border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+.sp-ec-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 99px;
+  font-size: 11px; font-weight: 600;
+  background: rgba(253,112,75,0.08); color: var(--coral);
+  border: 1px solid rgba(253,112,75,0.2);
+}
+
+.stepper-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px 16px;
+  border-top: 1px solid var(--border);
+}
+.stepper-arrow {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 8px;
+  background: var(--stone); border: 1px solid var(--border);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px; font-weight: 600; color: var(--text-2);
+  cursor: pointer; transition: all 0.15s;
+}
+.stepper-arrow:hover:not(:disabled) { background: var(--border); color: var(--text-1); }
+.stepper-arrow:disabled { opacity: 0.35; cursor: default; }
+.stepper-pips { display: flex; gap: 6px; align-items: center; }
+.stepper-pip {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--border); transition: all 0.2s; cursor: pointer;
+}
+.stepper-pip.active { width: 20px; border-radius: 99px; background: var(--teal); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .topbar, .content { padding-left: 20px; padding-right: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar">
+  <div class="logo-area">
+    <div class="logo-mark" onclick="navTo('defect-lifecycle')" style="cursor:pointer">
+      <div class="logo-icon"><i class="ph-fill ph-warning-circle"></i></div>
+      <div>
+        <div class="logo-text">FLO</div>
+        <div class="logo-sub">Workflow Reference</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Overview</div>
+    <div class="nav-item active" onclick="navTo('defect-lifecycle');setActive(this)">
+      <i class="ph ph-git-branch"></i> Defect lifecycle
+    </div>
+    <div class="nav-item" onclick="navTo('swimlane');setActive(this)">
+      <i class="ph ph-rows"></i> Swimlane view
+    </div>
+    <div class="nav-item" onclick="navTo('edge-cases');setActive(this)">
+      <i class="ph ph-arrow-u-up-left"></i> Edge cases <span class="badge">6</span>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Defect statuses</div>
+    <div class="nav-item" onclick="navTo('defect-pwc');setActive(this)">
+      <i class="ph ph-shield-check"></i> PWC view
+    </div>
+    <div class="nav-item" onclick="navTo('defect-client');setActive(this)">
+      <i class="ph ph-buildings"></i> Client / FM view
+    </div>
+    <div class="nav-item" onclick="navTo('defect-sc');setActive(this)">
+      <i class="ph ph-hard-hat"></i> Sub-contractor view
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Site statuses</div>
+    <div class="nav-item" onclick="navTo('site-statuses');setActive(this)">
+      <i class="ph ph-map-pin"></i> Sites
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Entity statuses</div>
+    <div class="nav-item" onclick="navTo('entity-organisations');setActive(this)">
+      <i class="ph ph-buildings"></i> Organisations
+    </div>
+    <div class="nav-item" onclick="navTo('entity-clients');setActive(this)">
+      <i class="ph ph-user-square"></i> Clients
+    </div>
+    <div class="nav-item" onclick="navTo('entity-contractors');setActive(this)">
+      <i class="ph ph-hard-hat"></i> Sub-contractors
+    </div>
+    <div class="nav-item" onclick="navTo('entity-users');setActive(this)">
+      <i class="ph ph-user"></i> Users
+    </div>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">FLO — Workflow & Status Reference</div>
+      <div class="topbar-meta">Source of truth for developers, PMs and stakeholders</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <span class="pill pill-teal"><i class="ph-fill ph-warning-circle" style="font-size:11px"></i> FLO Platform</span>
+      <span class="pill pill-navy"><i class="ph ph-clock" style="font-size:11px"></i> Phase 2</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ═══ SECTION 1: DEFECT LIFECYCLE ═══ -->
+    <section class="section" id="defect-lifecycle">
+      <div class="section-header">
+        <div class="section-eyebrow">Core process</div>
+        <div class="section-title">Defect lifecycle</div>
+        <div class="section-desc">Every defect ticket passes through six stages from initial report to close-out certificate. Select a stage to see what happens and who is responsible.</div>
+      </div>
+
+      <!-- Interactive stepper -->
+      <div class="stepper-wrap card">
+        <!-- Stage tabs -->
+        <div class="stepper-tabs">
+          <button class="stepper-tab active" data-stage="0" onclick="showStage(0)">
+            <span class="st-num">01</span>
+            <span class="st-dot" style="background:#F5A623"></span>
+            <span class="st-name">Logged</span>
+          </button>
+          <button class="stepper-tab" data-stage="1" onclick="showStage(1)">
+            <span class="st-num">02</span>
+            <span class="st-dot" style="background:#F5820D"></span>
+            <span class="st-name">Processing</span>
+          </button>
+          <button class="stepper-tab" data-stage="2" onclick="showStage(2)">
+            <span class="st-num">03</span>
+            <span class="st-dot" style="background:#2196F3"></span>
+            <span class="st-name">Preparing</span>
+          </button>
+          <button class="stepper-tab" data-stage="3" onclick="showStage(3)">
+            <span class="st-num">04</span>
+            <span class="st-dot" style="background:#5B4AE8"></span>
+            <span class="st-name">Executing</span>
+          </button>
+          <button class="stepper-tab" data-stage="4" onclick="showStage(4)">
+            <span class="st-num">05</span>
+            <span class="st-dot" style="background:var(--teal)"></span>
+            <span class="st-name">Reviewing</span>
+          </button>
+          <button class="stepper-tab" data-stage="5" onclick="showStage(5)">
+            <span class="st-num">06</span>
+            <span class="st-dot" style="background:#43A047"></span>
+            <span class="st-name">Closed</span>
+          </button>
+        </div>
+
+        <!-- Detail panels -->
+        <div class="stepper-body" id="stepper-body"></div>
+
+        <!-- Prev / next -->
+        <div class="stepper-nav">
+          <button class="stepper-arrow" id="st-prev" onclick="showStage(currentStage-1)" disabled>
+            <i class="ph ph-arrow-left"></i> Previous
+          </button>
+          <div class="stepper-pips" id="stepper-pips"></div>
+          <button class="stepper-arrow" id="st-next" onclick="showStage(currentStage+1)">
+            Next <i class="ph ph-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 2: SWIMLANE ═══ -->
+    <section class="section" id="swimlane">
+      <div class="section-header">
+        <div class="section-eyebrow">Per-role breakdown</div>
+        <div class="section-title">Swimlane view</div>
+        <div class="section-desc">What each party sees and does at every stage — including outputs and possible exception routes.</div>
+      </div>
+
+      <div class="flow-wrap">
+        <table class="flow-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Stage</th>
+              <th><span class="persp-tag persp-pwc">PWC</span> Actions</th>
+              <th><span class="persp-tag persp-client">Client / FM</span> Actions</th>
+              <th><span class="persp-tag persp-sc">Sub-contractor</span> Actions</th>
+              <th>Output</th>
+              <th>Edge cases possible</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-3)">01</span></td>
+              <td>
+                <div class="stage-cell">
+                  <div class="stage-dot" style="background:#F5A623"></div>
+                  Logged
+                </div>
+              </td>
+              <td>Log defect (location, trade, description, photos)</td>
+              <td>Log defect via portal or public form<br><span style="font-size:11px;color:var(--text-3)">Public report auto-creates ticket</span></td>
+              <td><span class="action-tag tag-none">No action</span></td>
+              <td>Defect ticket created with unique ID</td>
+              <td><span class="ec-tag"><i class="ph ph-prohibit-inset" style="font-size:10px"></i> EC1 Out of scope</span></td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-3)">02</span></td>
+              <td>
+                <div class="stage-cell">
+                  <div class="stage-dot" style="background:#F5820D"></div>
+                  Processing
+                </div>
+              </td>
+              <td>Triage defect, assign team, set priority & deadline</td>
+              <td>Receive info request; supply additional detail if asked</td>
+              <td><span class="action-tag tag-none">No action</span></td>
+              <td>Team assigned, defect validated</td>
+              <td><span class="ec-tag"><i class="ph ph-question" style="font-size:10px"></i> EC2 Info requested</span></td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-3)">03</span></td>
+              <td>
+                <div class="stage-cell">
+                  <div class="stage-dot" style="background:#2196F3"></div>
+                  Preparing
+                </div>
+              </td>
+              <td>PM reviews RAMS, approves or rejects<br><span style="font-size:11px;color:var(--text-3)">Must approve before client sees</span></td>
+              <td>Review & approve RAMS after PM approval<br><span style="font-size:11px;color:var(--text-3)">Can reject → loops back</span></td>
+              <td>Accept job, prepare and submit RAMS</td>
+              <td>RAMS approved by PM + client; sub-contractor scheduled</td>
+              <td>
+                <span class="ec-tag"><i class="ph ph-file-x" style="font-size:10px"></i> EC3 RAMS rejected</span>
+                <span class="ec-tag"><i class="ph ph-user-minus" style="font-size:10px"></i> EC4 Sub-contractor declines</span>
+              </td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-3)">04</span></td>
+              <td>
+                <div class="stage-cell">
+                  <div class="stage-dot" style="background:#5B4AE8"></div>
+                  Executing
+                </div>
+              </td>
+              <td>Monitor progress; approve variation if raised</td>
+              <td>Approve variation if raised<br><span style="font-size:11px;color:var(--text-3)">Receives status updates</span></td>
+              <td>Complete job card before works<br>Execute remedial work on site<br>Upload evidence (photos, certs)</td>
+              <td>Works completed; evidence uploaded</td>
+              <td>
+                <span class="ec-tag"><i class="ph ph-git-branch" style="font-size:10px"></i> EC5 Variation logged</span>
+              </td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-3)">05</span></td>
+              <td>
+                <div class="stage-cell">
+                  <div class="stage-dot" style="background:var(--teal)"></div>
+                  Reviewing
+                </div>
+              </td>
+              <td>Review evidence; issue SC feedback; reject or approve<br><span style="font-size:11px;color:var(--text-3)">PWC reviews first</span></td>
+              <td>Review completion evidence<br>Approve or reject</td>
+              <td>Receive feedback from PWC</td>
+              <td>Completion sign-off issued</td>
+              <td><span class="ec-tag"><i class="ph ph-arrow-counter-clockwise" style="font-size:10px"></i> EC6 Work rejected</span></td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-3)">06</span></td>
+              <td>
+                <div class="stage-cell">
+                  <div class="stage-dot" style="background:#43A047"></div>
+                  Closed
+                </div>
+              </td>
+              <td>Close ticket; generate close-out certificate PDF; archive</td>
+              <td>Receive close-out certificate</td>
+              <td>Job archived; rating recorded</td>
+              <td>Close-out certificate PDF</td>
+              <td><span class="action-tag tag-none" style="font-size:10px">None</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 3: EDGE CASES ═══ -->
+    <section class="section" id="edge-cases">
+      <div class="section-header">
+        <div class="section-eyebrow">Exception paths</div>
+        <div class="section-title">Edge cases</div>
+        <div class="section-desc">A defect can divert from the main path at any stage, then rejoin it. Every exception routes back to a specific upstream stage.</div>
+      </div>
+      <div class="ec-grid">
+        <div class="ec-card">
+          <div class="ec-icon" style="background:rgba(140,143,153,0.12);color:var(--text-2)"><i class="ph-fill ph-prohibit"></i></div>
+          <div>
+            <div class="ec-title">EC1 — Out of scope</div>
+            <div class="ec-desc">PWC determines the defect falls outside the contractual scope of work. Ticket is closed immediately with an out-of-scope reason code.</div>
+            <div class="ec-route"><i class="ph ph-arrow-right"></i> Stage 01 → Closed (out-of-scope)</div>
+          </div>
+        </div>
+        <div class="ec-card">
+          <div class="ec-icon" style="background:rgba(253,182,87,0.14);color:#B05B15"><i class="ph-fill ph-question"></i></div>
+          <div>
+            <div class="ec-title">EC2 — More information needed</div>
+            <div class="ec-desc">PWC admin cannot process the defect with the information provided. Client is notified and must supply additional detail (description, photos, location) before processing continues.</div>
+            <div class="ec-route"><i class="ph ph-arrow-u-up-left"></i> Stage 02 pauses → Client supplies info → resumes</div>
+          </div>
+        </div>
+        <div class="ec-card">
+          <div class="ec-icon" style="background:rgba(253,112,75,0.1);color:var(--coral)"><i class="ph-fill ph-file-x"></i></div>
+          <div>
+            <div class="ec-title">EC3 — RAMS rejected</div>
+            <div class="ec-desc">PM reviews the submitted RAMS and finds issues (incomplete documentation, safety gaps, scope mismatch). The sub-contractor must revise and resubmit. After PM approval, client can also reject and trigger a second loop.</div>
+            <div class="ec-route"><i class="ph ph-arrow-u-up-left"></i> Back to Stage 03 (Preparing)</div>
+          </div>
+        </div>
+        <div class="ec-card">
+          <div class="ec-icon" style="background:rgba(253,112,75,0.1);color:var(--coral)"><i class="ph-fill ph-user-minus"></i></div>
+          <div>
+            <div class="ec-title">EC4 — Sub-contractor declines task</div>
+            <div class="ec-desc">The assigned sub-contractor rejects the job (capacity, compliance issue, scope outside their trade). PWC must reassign to a different compliant sub-contractor and restart preparation.</div>
+            <div class="ec-route"><i class="ph ph-arrow-u-up-left"></i> Back to Stage 03 (Preparing / reassign)</div>
+          </div>
+        </div>
+        <div class="ec-card">
+          <div class="ec-icon" style="background:rgba(33,150,243,0.1);color:#0D5FB0"><i class="ph-fill ph-git-branch"></i></div>
+          <div>
+            <div class="ec-title">EC5 — Variation logged</div>
+            <div class="ec-desc">During execution additional work is discovered (beyond original scope). Execution pauses. A new RAMS must be created and approved by PWC PM and client before work resumes. Effectively restarts from Preparing for the variation.</div>
+            <div class="ec-route"><i class="ph ph-pause"></i> Stage 04 pauses → new RAMS → back to Stage 03</div>
+          </div>
+        </div>
+        <div class="ec-card">
+          <div class="ec-icon" style="background:rgba(253,112,75,0.1);color:var(--coral)"><i class="ph-fill ph-arrow-counter-clockwise"></i></div>
+          <div>
+            <div class="ec-title">EC6 — Work rejected at review</div>
+            <div class="ec-desc">PWC or client reviews the evidence and determines the quality of work is insufficient. The sub-contractor is sent back to rework the solution, or the job is reassigned to a different sub-contractor entirely.</div>
+            <div class="ec-route"><i class="ph ph-arrow-u-up-left"></i> Back to Stage 04 (Executing / reassign SC)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ═══ SECTION 4: DEFECT STATUSES — PWC ═══ -->
+    <section class="section" id="defect-pwc">
+      <div class="section-header">
+        <div class="section-eyebrow">Defect statuses</div>
+        <div class="section-title"><span class="persp-tag persp-pwc">PWC</span> Defect statuses</div>
+        <div class="section-desc">The full status set visible to PWC admins and PMs — primary statuses plus sub-statuses for exception states.</div>
+      </div>
+      <div class="status-grid">
+        <!-- Primary statuses -->
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(50,133,137,0.1);color:var(--teal)"><i class="ph-fill ph-list-bullets"></i></div>
+            <div>
+              <div class="status-card-title">Primary statuses</div>
+              <div class="status-card-sub">Main lifecycle positions</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:#F5A623"></div>
+              <div style="flex:1"><div class="status-name">Logged</div><div class="status-desc">Defect ticket created, awaiting processing</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#F5820D"></div>
+              <div style="flex:1"><div class="status-name">Processing</div><div class="status-desc">PWC triaging and assigning team</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#2196F3"></div>
+              <div style="flex:1"><div class="status-name">Preparing</div><div class="status-desc">RAMS being prepared and reviewed</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#5B4AE8"></div>
+              <div style="flex:1"><div class="status-name">Executing</div><div class="status-desc">Sub-contractor performing works on site</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--teal)"></div>
+              <div style="flex:1"><div class="status-name">Reviewing</div><div class="status-desc">PWC & client reviewing completion evidence</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#43A047"></div>
+              <div style="flex:1"><div class="status-name">Closed</div><div class="status-desc">Defect resolved and close-out certificate issued</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- Sub-statuses -->
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(253,112,75,0.1);color:var(--coral)"><i class="ph-fill ph-warning-circle"></i></div>
+            <div>
+              <div class="status-card-title">Sub-statuses (exceptions)</div>
+              <div class="status-card-sub">Applied alongside primary status</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">Info requested</div><div class="status-desc">Awaiting additional info from client — shown on Processing</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#8C8F99"></div>
+              <div style="flex:1"><div class="status-name">Out of scope</div><div class="status-desc">Rejected at logging — closed with reason</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--coral)"></div>
+              <div style="flex:1"><div class="status-name">RAMS rejected</div><div class="status-desc">Sub-contractor must revise and resubmit — shown on Preparing</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--coral)"></div>
+              <div style="flex:1"><div class="status-name">Sub-contractor declined</div><div class="status-desc">Job rejected by SC, needs reassignment — shown on Preparing</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#2196F3"></div>
+              <div style="flex:1"><div class="status-name">Variation</div><div class="status-desc">Additional scope identified, new RAMS required — shown on Executing</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--coral)"></div>
+              <div style="flex:1"><div class="status-name">Rework required</div><div class="status-desc">Evidence rejected at review, works must be redone — shown on Reviewing</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">On hold</div><div class="status-desc">Defect paused pending external factor (applied to any stage)</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- Priority flags -->
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(253,112,75,0.1);color:var(--coral)"><i class="ph-fill ph-fire"></i></div>
+            <div>
+              <div class="status-card-title">Priority flags</div>
+              <div class="status-card-sub">Orthogonal to lifecycle status</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:#BD371A"></div>
+              <div style="flex:1"><div class="status-name">Critical</div><div class="status-desc">Safety risk or urgent compliance issue — immediate action</div></div>
+              <span class="status-badge" style="background:rgba(253,112,75,0.1);color:var(--coral)">🔥</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--coral)"></div>
+              <div style="flex:1"><div class="status-name">High</div><div class="status-desc">Significant impact, escalation risk if overdue</div></div>
+              <span class="status-badge" style="background:rgba(253,112,75,0.08);color:var(--coral)">↑↑</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">Medium</div><div class="status-desc">Standard priority, SLA monitored</div></div>
+              <span class="status-badge" style="background:rgba(253,182,87,0.1);color:#B05B15">==</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--green)"></div>
+              <div style="flex:1"><div class="status-name">Low</div><div class="status-desc">Cosmetic or minimal impact, no urgency</div></div>
+              <span class="status-badge" style="background:rgba(149,185,73,0.1);color:#3B6D11">↓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 5: DEFECT STATUSES — CLIENT ═══ -->
+    <section class="section" id="defect-client">
+      <div class="section-header">
+        <div class="section-eyebrow">Defect statuses</div>
+        <div class="section-title"><span class="persp-tag persp-client">Client / FM</span> Defect statuses</div>
+        <div class="section-desc">Simplified status labels as shown in the FLO Client portal — same underlying lifecycle, presented in plain language for facilities managers and property owners.</div>
+      </div>
+      <div class="status-grid">
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(245,166,35,0.12);color:#8A5200"><i class="ph-fill ph-buildings"></i></div>
+            <div>
+              <div class="status-card-title">Client-facing statuses</div>
+              <div class="status-card-sub">FLO Client portal display</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:#F5A623"></div>
+              <div style="flex:1"><div class="status-name">Logged</div><div class="status-desc">Your report has been received</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#F5820D"></div>
+              <div style="flex:1"><div class="status-name">Being reviewed</div><div class="status-desc">Our team is assessing and assigning</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#2196F3"></div>
+              <div style="flex:1"><div class="status-name">Awaiting your approval</div><div class="status-desc">RAMS ready for your sign-off — action required</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#5B4AE8"></div>
+              <div style="flex:1"><div class="status-name">Work in progress</div><div class="status-desc">Sub-contractor carrying out remedial works</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--teal)"></div>
+              <div style="flex:1"><div class="status-name">Under review</div><div class="status-desc">Completion evidence being checked</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#43A047"></div>
+              <div style="flex:1"><div class="status-name">Resolved</div><div class="status-desc">Work complete — close-out certificate issued</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(253,182,87,0.12);color:#B05B15"><i class="ph-fill ph-bell-ringing"></i></div>
+            <div>
+              <div class="status-card-title">Alert states</div>
+              <div class="status-card-sub">Shown when client action is needed</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">More info needed</div><div class="status-desc">We need additional detail from you to proceed</div></div>
+              <span class="status-badge" style="background:rgba(253,182,87,0.12);color:#B05B15">Action needed</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">Approval required</div><div class="status-desc">RAMS document awaiting your review and sign-off</div></div>
+              <span class="status-badge" style="background:rgba(253,182,87,0.12);color:#B05B15">Action needed</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#8C8F99"></div>
+              <div style="flex:1"><div class="status-name">Not our responsibility</div><div class="status-desc">Defect falls outside the scope of this contract</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 6: DEFECT STATUSES — SC ═══ -->
+    <section class="section" id="defect-sc">
+      <div class="section-header">
+        <div class="section-eyebrow">Defect statuses</div>
+        <div class="section-title"><span class="persp-tag persp-sc">Sub-contractor</span> Defect statuses</div>
+        <div class="section-desc">Mobile app status labels shown to sub-contractors — focused on their assigned jobs only.</div>
+      </div>
+      <div class="status-grid">
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(91,74,232,0.1);color:#3A2BB0"><i class="ph-fill ph-hard-hat"></i></div>
+            <div>
+              <div class="status-card-title">Job statuses (SC mobile)</div>
+              <div class="status-card-sub">FLO Sub-contractor app</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">New job</div><div class="status-desc">Assigned — pending acceptance or rejection</div></div>
+              <span class="status-badge" style="background:rgba(253,182,87,0.1);color:#B05B15">Action needed</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#2196F3"></div>
+              <div style="flex:1"><div class="status-name">RAMS required</div><div class="status-desc">Must submit method statement before start</div></div>
+              <span class="status-badge" style="background:rgba(33,150,243,0.1);color:#0D5FB0">Action needed</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--teal)"></div>
+              <div style="flex:1"><div class="status-name">RAMS approved</div><div class="status-desc">Cleared to proceed — ready to start works</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#5B4AE8"></div>
+              <div style="flex:1"><div class="status-name">In progress</div><div class="status-desc">Works underway — upload evidence as you go</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--teal)"></div>
+              <div style="flex:1"><div class="status-name">Submitted</div><div class="status-desc">Completion evidence uploaded, awaiting PWC review</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--coral)"></div>
+              <div style="flex:1"><div class="status-name">Rework requested</div><div class="status-desc">PWC rejected completion — must redo works</div></div>
+              <span class="status-badge" style="background:rgba(253,112,75,0.1);color:var(--coral)">Action needed</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#43A047"></div>
+              <div style="flex:1"><div class="status-name">Complete</div><div class="status-desc">Job signed off — rating will be issued</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(91,74,232,0.1);color:#3A2BB0"><i class="ph-fill ph-clipboard-text"></i></div>
+            <div>
+              <div class="status-card-title">Job card states</div>
+              <div class="status-card-sub">Required before and after works</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">Pending (pre-works)</div><div class="status-desc">Job card must be completed before work starts</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--teal)"></div>
+              <div style="flex:1"><div class="status-name">Completed (pre-works)</div><div class="status-desc">Job card signed — cleared to commence</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">Evidence pending</div><div class="status-desc">Completion photos/certificates not yet uploaded</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--green)"></div>
+              <div style="flex:1"><div class="status-name">Evidence submitted</div><div class="status-desc">All completion evidence uploaded to platform</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ═══ SECTION 7: SITE STATUSES ═══ -->
+    <section class="section" id="site-statuses">
+      <div class="section-header">
+        <div class="section-eyebrow">Entity statuses</div>
+        <div class="section-title">Site statuses</div>
+        <div class="section-desc">A site moves through these states over its lifecycle — primarily driven by the defect period (DLP) and SLA dates.</div>
+      </div>
+      <div class="status-grid">
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(50,133,137,0.1);color:var(--teal)"><i class="ph-fill ph-map-pin"></i></div>
+            <div>
+              <div class="status-card-title">Site lifecycle statuses</div>
+              <div class="status-card-sub">PWC & Client views</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:#2196F3"></div>
+              <div style="flex:1"><div class="status-name">Planned</div><div class="status-desc">Site onboarded but defect period not yet started</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--teal)"></div>
+              <div style="flex:1"><div class="status-name">Proposed</div><div class="status-desc">In pipeline — awaiting contract sign-off to go live</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#43A047"></div>
+              <div style="flex:1"><div class="status-name">Active</div><div class="status-desc">Within defect period — defects being actively managed</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">SLA Expiring</div><div class="status-desc">Defect period ends within 90 days — monitoring heightened</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--coral)"></div>
+              <div style="flex:1"><div class="status-name">Defect period ended</div><div class="status-desc">DLP has passed — outstanding defects may still be active</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#F5820D"></div>
+              <div style="flex:1"><div class="status-name">Inactive</div><div class="status-desc">No active defect period coverage</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#8C8F99"></div>
+              <div style="flex:1"><div class="status-name">Archived</div><div class="status-desc">Site complete, records retained for audit</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ═══ SECTION 8: ORGANISATION STATUSES ═══ -->
+    <section class="section" id="entity-organisations">
+      <div class="section-header">
+        <div class="section-eyebrow">Entity statuses</div>
+        <div class="section-title">Organisation statuses</div>
+        <div class="section-desc">Organisations are the companies that hold a FLO licence — typically the Principal Works Contractor. Managed in <strong>FLO Admin</strong>. Status controls platform access and billing.</div>
+      </div>
+      <div class="status-grid">
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(50,133,137,0.1);color:var(--teal)"><i class="ph-fill ph-buildings"></i></div>
+            <div>
+              <div class="status-card-title">Licence statuses</div>
+              <div class="status-card-sub">FLO Admin — Tenants</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--green)"></div>
+              <div style="flex:1"><div class="status-name">Active</div><div class="status-desc">Licence live — full platform access</div></div>
+              <span class="status-badge" style="background:rgba(149,185,73,0.1);color:#3B6D11">b-success</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--teal-l)"></div>
+              <div style="flex:1"><div class="status-name">Trial</div><div class="status-desc">Time-limited evaluation period — trial start and end dates tracked</div></div>
+              <span class="status-badge" style="background:rgba(131,203,196,0.1);color:#1C6065">b-info</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--coral)"></div>
+              <div style="flex:1"><div class="status-name">Suspended</div><div class="status-desc">Account paused — compliance or payment issue; access blocked</div></div>
+              <span class="status-badge" style="background:rgba(253,112,75,0.08);color:var(--coral)">b-error</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#8C8F99"></div>
+              <div style="flex:1"><div class="status-name">Cancelled</div><div class="status-desc">Contract terminated — account closed, records retained</div></div>
+              <span class="status-badge" style="background:rgba(140,143,153,0.1);color:#4A4F5C">b-muted</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 9: CLIENT STATUSES ═══ -->
+    <section class="section" id="entity-clients">
+      <div class="section-header">
+        <div class="section-eyebrow">Entity statuses</div>
+        <div class="section-title">Client statuses</div>
+        <div class="section-desc">Clients are the customers of the Organisation — typically facilities managers or property owners. Managed in <strong>FLO PWC</strong>. Status is independent of individual defect or site states.</div>
+      </div>
+      <div class="status-grid">
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(19,23,33,0.07);color:var(--navy-2)"><i class="ph-fill ph-user-square"></i></div>
+            <div>
+              <div class="status-card-title">Client account statuses</div>
+              <div class="status-card-sub">FLO PWC — Clients list</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--green)"></div>
+              <div style="flex:1"><div class="status-name">Active</div><div class="status-desc">SLA in good standing — at least one active site in defect period</div></div>
+              <span class="status-badge" style="background:rgba(149,185,73,0.1);color:#3B6D11">b-success</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#A9BCC4"></div>
+              <div style="flex:1"><div class="status-name">Onboarding</div><div class="status-desc">Recently added — completing setup (sites, users, contacts)</div></div>
+              <span class="status-badge" style="background:rgba(169,188,196,0.15);color:#4A6B75">b-info</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#8C8F99"></div>
+              <div style="flex:1"><div class="status-name">Inactive</div><div class="status-desc">No active sites in defect period — no current coverage</div></div>
+              <span class="status-badge" style="background:rgba(140,143,153,0.1);color:#4A4F5C">b-muted</span>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">Suspended</div><div class="status-desc">Account paused — compliance or billing issue</div></div>
+              <span class="status-badge" style="background:rgba(253,182,87,0.12);color:#B05B15">b-warning</span>
+            </div>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(140,143,153,0.1);color:var(--text-2)"><i class="ph-fill ph-funnel"></i></div>
+            <div>
+              <div class="status-card-title">Filter options</div>
+              <div class="status-card-sub">Clients list filter dropdown</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--green)"></div>
+              <div style="flex:1"><div class="status-name">Active</div><div class="status-desc">Shows all clients with live defect period coverage</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#8C8F99"></div>
+              <div style="flex:1"><div class="status-name">Inactive</div><div class="status-desc">Shows clients with no current active sites</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--teal-l)"></div>
+              <div style="flex:1"><div class="status-name">Setup</div><div class="status-desc">Shows clients still completing onboarding</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 9: SUB-CONTRACTOR STATUSES ═══ -->
+    <section class="section" id="entity-contractors">
+      <div class="section-header">
+        <div class="section-eyebrow">Entity statuses</div>
+        <div class="section-title">Sub-contractor statuses</div>
+        <div class="section-desc">Sub-contractor company status determines whether they can be assigned to defects. Compliance is the key gate — expired insurance blocks assignment.</div>
+      </div>
+      <div class="status-grid">
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(50,133,137,0.1);color:var(--teal)"><i class="ph-fill ph-hard-hat"></i></div>
+            <div>
+              <div class="status-card-title">Sub-contractor account statuses</div>
+              <div class="status-card-sub">PWC portal — Sub-contractors list</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">Onboarding</div><div class="status-desc">Invited to platform, credentials not yet verified</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--green)"></div>
+              <div style="flex:1"><div class="status-name">Active</div><div class="status-desc">Verified, compliant — can be assigned to defects</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#7C3AED"></div>
+              <div style="flex:1"><div class="status-name">Compliance pending</div><div class="status-desc">Insurance or certification expiring soon — must renew</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#4A90D9"></div>
+              <div style="flex:1"><div class="status-name">Inactive</div><div class="status-desc">No current assignments — available but not active</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--coral)"></div>
+              <div style="flex:1"><div class="status-name">Suspended</div><div class="status-desc">Compliance expired — cannot be assigned until renewed</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#8C8F99"></div>
+              <div style="flex:1"><div class="status-name">Archived</div><div class="status-desc">No longer engaged — records retained</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(253,182,87,0.12);color:#B05B15"><i class="ph-fill ph-shield-check"></i></div>
+            <div>
+              <div class="status-card-title">Compliance / insurance status</div>
+              <div class="status-card-sub">Displayed on sub-contractor profile</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--green)"></div>
+              <div style="flex:1"><div class="status-name">Compliant</div><div class="status-desc">Valid insurance and certifications in date</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">Expiring</div><div class="status-desc">Insurance expires within 30 days — renewal required</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--coral)"></div>
+              <div style="flex:1"><div class="status-name">Expired</div><div class="status-desc">Insurance lapsed — sub-contractor suspended from assignments</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">Pending</div><div class="status-desc">Renewal submitted, awaiting verification</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(91,74,232,0.1);color:#3A2BB0"><i class="ph-fill ph-file-text"></i></div>
+            <div>
+              <div class="status-card-title">RAMS queue statuses</div>
+              <div class="status-card-sub">Per-submission state</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:#8C8F99"></div>
+              <div style="flex:1"><div class="status-name">Pending</div><div class="status-desc">Not yet submitted by sub-contractor</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--teal-l)"></div>
+              <div style="flex:1"><div class="status-name">Submitted</div><div class="status-desc">Uploaded by sub-contractor, awaiting PM review</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">Under review</div><div class="status-desc">PM actively reviewing method statement</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--green)"></div>
+              <div style="flex:1"><div class="status-name">Approved (PM)</div><div class="status-desc">PM approved, awaiting customer sign-off</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--green)"></div>
+              <div style="flex:1"><div class="status-name">Approved (customer)</div><div class="status-desc">Fully approved — sub-contractor may proceed</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--coral)"></div>
+              <div style="flex:1"><div class="status-name">Rejected</div><div class="status-desc">Revision required — sub-contractor notified with reason</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 10: USER STATUSES ═══ -->
+    <section class="section" id="entity-users">
+      <div class="section-header">
+        <div class="section-eyebrow">Entity statuses</div>
+        <div class="section-title">User & team member statuses</div>
+        <div class="section-desc">Individual user account states — applies to all user types (PWC admin, client FM, sub-contractor operatives).</div>
+      </div>
+      <div class="status-grid">
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(19,23,33,0.07);color:var(--navy-2)"><i class="ph-fill ph-user"></i></div>
+            <div>
+              <div class="status-card-title">User account statuses</div>
+              <div class="status-card-sub">All user roles</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--amber)"></div>
+              <div style="flex:1"><div class="status-name">Invited</div><div class="status-desc">Email invite sent, account not yet activated</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--teal-l)"></div>
+              <div style="flex:1"><div class="status-name">Setup in progress</div><div class="status-desc">User has accepted invite, completing profile</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--green)"></div>
+              <div style="flex:1"><div class="status-name">Active</div><div class="status-desc">Fully set up, can log in and use platform</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#8C8F99"></div>
+              <div style="flex:1"><div class="status-name">Inactive</div><div class="status-desc">No recent activity — account in standby</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--coral)"></div>
+              <div style="flex:1"><div class="status-name">Suspended</div><div class="status-desc">Access revoked — login blocked</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#8C8F99"></div>
+              <div style="flex:1"><div class="status-name">Archived</div><div class="status-desc">User removed from organisation — records retained</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-card-head">
+            <div class="status-card-icon" style="background:rgba(50,133,137,0.1);color:var(--teal)"><i class="ph-fill ph-users-three"></i></div>
+            <div>
+              <div class="status-card-title">Team member roles</div>
+              <div class="status-card-sub">PWC portal user types</div>
+            </div>
+          </div>
+          <div class="status-list">
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--navy)"></div>
+              <div style="flex:1"><div class="status-name">Admin</div><div class="status-desc">Full platform access — manages users, settings, billing</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:var(--teal)"></div>
+              <div style="flex:1"><div class="status-name">Project Manager</div><div class="status-desc">Approves RAMS, manages defect workflow, signs off completions</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#5B4AE8"></div>
+              <div style="flex:1"><div class="status-name">Coordinator</div><div class="status-desc">Assigns sub-contractors, tracks progress, handles comms</div></div>
+            </div>
+            <div class="status-row">
+              <div class="status-dot" style="background:#8C8F99"></div>
+              <div style="flex:1"><div class="status-name">Viewer</div><div class="status-desc">Read-only access — reports and dashboards only</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+const STAGES = [
+  {
+    num:'01', name:'Logged', color:'#F5A623', icon:'ph-fill ph-flag',
+    bg:'rgba(245,166,35,0.14)', iconColor:'#8A5200',
+    desc:'A defect is reported and a ticket is created with a unique ID. Can be logged by the customer directly, by PWC admin, or auto-created from a public report.',
+    output:'Defect ticket created',
+    cols:[
+      { label:'PWC', badge:'', badgeColor:'', actions:[
+        {text:'Log defect on behalf of customer',note:''},
+        {text:'Verify location, trade category, description',note:''},
+      ]},
+      { label:'Customer / FM', badge:'', badgeColor:'', actions:[
+        {text:'Log defect via FLO Client portal',note:''},
+        {text:'Attach supporting photos',note:'Public report auto-creates ticket'},
+      ]},
+      { label:'Sub-contractor', badge:'No action', badgeColor:'rgba(140,143,153,0.1)', actions:[]},
+    ],
+    gate:null,
+    ecs:['EC1 — Out of scope: defect rejected immediately'],
+  },
+  {
+    num:'02', name:'Processing', color:'#F5820D', icon:'ph-fill ph-tray',
+    bg:'rgba(245,130,13,0.12)', iconColor:'#8A3D00',
+    desc:'PWC triages the incoming defect, validates the information is sufficient, assigns the right team and sets priority and deadline.',
+    output:'Team assigned, defect validated',
+    cols:[
+      { label:'PWC', badge:'', badgeColor:'', actions:[
+        {text:'Triage defect — verify scope and category',note:''},
+        {text:'Assign team and set priority & deadline',note:''},
+        {text:'Request more information if needed',note:''},
+      ]},
+      { label:'Customer / FM', badge:'', badgeColor:'', actions:[
+        {text:'Receive info request notification',note:''},
+        {text:'Supply additional detail if asked',note:'Ticket pauses until info is provided'},
+      ]},
+      { label:'Sub-contractor', badge:'No action', badgeColor:'rgba(140,143,153,0.1)', actions:[]},
+    ],
+    gate:null,
+    ecs:['EC2 — More information needed: processing pauses until customer responds'],
+  },
+  {
+    num:'03', name:'Preparing', color:'#2196F3', icon:'ph-fill ph-shield-check',
+    bg:'rgba(33,150,243,0.1)', iconColor:'#0D5FB0',
+    desc:'The assigned sub-contractor accepts the job and prepares a RAMS (Risk Assessment & Method Statement). This stage has a two-step approval gate — PM must approve before the customer sees it.',
+    output:'RAMS approved by PM + customer; sub-contractor scheduled',
+    cols:[
+      { label:'PWC', badge:'Approval gate', badgeColor:'rgba(50,133,137,0.12)', actions:[
+        {text:'Review and approve or reject RAMS',note:'Must approve before customer sees it'},
+        {text:'Schedule sub-contractor once approved',note:''},
+      ]},
+      { label:'Customer / FM', badge:'Approval gate', badgeColor:'rgba(50,133,137,0.12)', actions:[
+        {text:'Review RAMS after PM sign-off',note:''},
+        {text:'Approve or reject — rejection loops back',note:'Can add comments with rejection'},
+      ]},
+      { label:'Sub-contractor', badge:'', badgeColor:'', actions:[
+        {text:'Accept the assigned job',note:''},
+        {text:'Prepare and upload RAMS document',note:''},
+        {text:'Revise and resubmit if rejected',note:''},
+      ]},
+    ],
+    gate:'Blocking approval gate — works cannot begin until PM and customer have both approved RAMS',
+    ecs:['EC3 — RAMS rejected: sub-contractor must revise and resubmit','EC4 — Sub-contractor declines: PWC reassigns to different sub-contractor'],
+  },
+  {
+    num:'04', name:'Executing', color:'#5B4AE8', icon:'ph-fill ph-wrench',
+    bg:'rgba(91,74,232,0.12)', iconColor:'#3A2BB0',
+    desc:'Remedial works are carried out on site. The sub-contractor must complete a job card before starting and upload photographic evidence and any certificates after completing.',
+    output:'Works completed; job card and evidence uploaded',
+    cols:[
+      { label:'PWC', badge:'', badgeColor:'', actions:[
+        {text:'Monitor progress',note:''},
+        {text:'Review and approve variation if raised',note:''},
+      ]},
+      { label:'Customer / FM', badge:'', badgeColor:'', actions:[
+        {text:'Receive status updates',note:''},
+        {text:'Approve variation if raised',note:'Variation pauses execution'},
+      ]},
+      { label:'Sub-contractor', badge:'', badgeColor:'', actions:[
+        {text:'Complete job card before works begin',note:'Required — cannot start without it'},
+        {text:'Execute remedial works on site',note:''},
+        {text:'Upload evidence (photos, certificates)',note:'Required for review stage'},
+      ]},
+    ],
+    gate:null,
+    ecs:['EC5 — Variation logged: execution pauses, new RAMS required, loops back to Preparing'],
+  },
+  {
+    num:'05', name:'Reviewing', color:'#328589', icon:'ph-fill ph-magnifying-glass',
+    bg:'rgba(50,133,137,0.12)', iconColor:'#1C6065',
+    desc:'PWC reviews the uploaded evidence first, then the customer reviews and gives final approval. Sub-contractor feedback is issued at this stage.',
+    output:'Completion sign-off issued',
+    cols:[
+      { label:'PWC', badge:'Reviews first', badgeColor:'rgba(50,133,137,0.12)', actions:[
+        {text:'Review completion evidence',note:'PWC always reviews before customer'},
+        {text:'Issue sub-contractor feedback',note:''},
+        {text:'Approve or reject — rejection loops back',note:''},
+      ]},
+      { label:'Customer / FM', badge:'', badgeColor:'', actions:[
+        {text:'Review completion evidence',note:''},
+        {text:'Approve or reject works',note:'Rejection triggers rework'},
+      ]},
+      { label:'Sub-contractor', badge:'', badgeColor:'', actions:[
+        {text:'Receive feedback from PWC',note:''},
+        {text:'Rework if rejected',note:'Must re-upload evidence after rework'},
+      ]},
+    ],
+    gate:null,
+    ecs:['EC6 — Work rejected: sub-contractor sent back to rework or job reassigned'],
+  },
+  {
+    num:'06', name:'Closed', color:'#43A047', icon:'ph-fill ph-lock-simple',
+    bg:'rgba(79,158,58,0.13)', iconColor:'#356823',
+    desc:'The defect is formally closed. PWC generates the close-out certificate PDF and archives the ticket. The sub-contractor\'s performance rating is recorded.',
+    output:'Close-out certificate PDF',
+    cols:[
+      { label:'PWC', badge:'', badgeColor:'', actions:[
+        {text:'Close ticket with closure reason',note:''},
+        {text:'Generate close-out certificate PDF',note:''},
+        {text:'Archive and record resolution data',note:''},
+      ]},
+      { label:'Customer / FM', badge:'', badgeColor:'', actions:[
+        {text:'Receive close-out certificate',note:''},
+      ]},
+      { label:'Sub-contractor', badge:'', badgeColor:'', actions:[
+        {text:'Job archived',note:''},
+        {text:'Performance rating recorded',note:'Based on PWC feedback'},
+      ]},
+    ],
+    gate:null,
+    ecs:[],
+  },
+];
+
+let currentStage = 0;
+
+function buildPips() {
+  const c = document.getElementById('stepper-pips');
+  c.innerHTML = STAGES.map((s,i) =>
+    `<div class="stepper-pip${i===0?' active':''}" onclick="showStage(${i})" title="${s.name}"></div>`
+  ).join('');
+}
+
+function showStage(i) {
+  if (i < 0 || i >= STAGES.length) return;
+  currentStage = i;
+  const s = STAGES[i];
+
+  // tabs
+  document.querySelectorAll('.stepper-tab').forEach((t,idx) => t.classList.toggle('active', idx===i));
+
+  // pips
+  document.querySelectorAll('.stepper-pip').forEach((p,idx) => p.classList.toggle('active', idx===i));
+
+  // prev/next
+  document.getElementById('st-prev').disabled = i === 0;
+  document.getElementById('st-next').disabled = i === STAGES.length-1;
+
+  // build panel
+  const actionRows = (col) => col.actions.length
+    ? col.actions.map(a => `
+        <div class="sp-action">
+          <div class="sp-action-dot" style="background:${s.color}"></div>
+          <div><div class="sp-action-text">${a.text}</div>${a.note?`<div class="sp-action-note">${a.note}</div>`:''}</div>
+        </div>`).join('')
+    : `<div style="font-size:12px;color:var(--text-3);padding:8px 0;font-style:italic">No action at this stage</div>`;
+
+  const cols = s.cols.map(col => `
+    <div>
+      <div class="sp-col-title">
+        ${col.label}
+        ${col.badge ? `<span class="sp-col-badge" style="background:${col.badgeColor};color:var(--teal)">${col.badge}</span>` : ''}
+      </div>
+      ${actionRows(col)}
+    </div>`).join('');
+
+  const gate = s.gate ? `<div class="sp-gate"><i class="ph ph-shield-check" style="font-size:15px"></i>${s.gate}</div>` : '';
+  const ecs = s.ecs.length ? `<div class="sp-ec-row">${s.ecs.map(e=>`<span class="sp-ec-chip"><i class="ph ph-arrow-u-up-left" style="font-size:10px"></i>${e}</span>`).join('')}</div>` : '';
+
+  document.getElementById('stepper-body').innerHTML = `
+    <div class="stage-panel visible">
+      <div class="sp-header">
+        <div class="sp-icon" style="background:${s.bg};color:${s.iconColor}"><i class="${s.icon}"></i></div>
+        <div>
+          <div class="sp-title">${s.name}</div>
+          <div class="sp-sub">${s.desc}</div>
+          <div class="sp-output-pill"><i class="ph ph-arrow-right" style="font-size:10px"></i>${s.output}</div>
+        </div>
+      </div>
+      ${cols}
+      ${gate}
+      ${ecs}
+    </div>`;
+}
+
+function navTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function setActive(el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Init stepper
+buildPips();
+showStage(0);
+
+// Highlight nav item based on scroll position
+const sections = document.querySelectorAll('section[id]');
+const navItems = document.querySelectorAll('.nav-item[onclick]');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(n => {
+        const matches = n.getAttribute('onclick') && n.getAttribute('onclick').includes("navTo('" + id + "')");
+        n.classList.toggle('active', matches);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
